@@ -1,0 +1,13 @@
+source_service_id,source_service,target_service_id,target_service,dependency_type,criticality,notes
+SYN-SVC-001,opsbridge-frontend,SYN-SVC-002,opsbridge-api,synchronous,critical,All UI interactions proxy through the API; frontend is non-functional without api
+SYN-SVC-002,opsbridge-api,SYN-SVC-003,opsbridge-db,synchronous,critical,All reads and writes require the database; API cannot serve requests without db
+SYN-SVC-002,opsbridge-api,SYN-SVC-004,log-ingestion,async,high,API ships structured logs to log-ingestion pipeline; degradation causes log gaps not outages
+SYN-SVC-002,opsbridge-api,SYN-SVC-005,metrics-collector,async,high,API exposes /metrics endpoint scraped by metrics-collector; loss reduces observability
+SYN-SVC-006,alert-manager,SYN-SVC-005,metrics-collector,synchronous,high,Alert-manager evaluates rules against metrics from metrics-collector; requires healthy scrape
+SYN-SVC-006,alert-manager,SYN-SVC-007,ticket-service,synchronous,medium,Alert-manager creates tickets via ticket-service API on alert fire
+SYN-SVC-008,reporting-pipeline,SYN-SVC-003,opsbridge-db,async,medium,Reporting pipeline reads historical data from db on scheduled jobs
+SYN-SVC-008,reporting-pipeline,SYN-SVC-004,log-ingestion,async,low,Reporting pipeline consumes aggregated log data for compliance reports
+SYN-SVC-005,metrics-collector,SYN-SVC-002,opsbridge-api,synchronous,high,Metrics-collector scrapes api /metrics endpoint for RED metrics
+SYN-SVC-005,metrics-collector,SYN-SVC-004,log-ingestion,async,low,Metrics-collector ships its own operational logs to log-ingestion
+SYN-SVC-007,ticket-service,SYN-SVC-003,opsbridge-db,synchronous,medium,Ticket-service persists all ticket state in the shared database
+SYN-SVC-004,log-ingestion,SYN-SVC-005,metrics-collector,async,low,Log-ingestion exposes pipeline metrics scraped by metrics-collector

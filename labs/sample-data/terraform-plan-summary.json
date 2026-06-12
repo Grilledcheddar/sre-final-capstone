@@ -1,0 +1,91 @@
+{
+  "synthetic_notice": "All data in this file is synthetic and for learning purposes only.",
+  "plan_id": "SYN-TF-PLAN-20260601",
+  "environment": "prod",
+  "generated_at": "2026-06-01T09:00:00Z",
+  "generated_by": "sre_oncall",
+  "total_changes": 4,
+  "resources_to_add": 1,
+  "resources_to_change": 2,
+  "resources_to_destroy": 1,
+  "drift_detected": true,
+  "drift_resources": ["SYN-CR-007"],
+  "drift_detail": "SYN-CR-007 (opsbridge-vpc-prod) has flow_logs_enabled=false in state but was manually enabled via console on 2026-05-30. Terraform will show no change but state is out of sync.",
+  "changes": [
+    {
+      "resource": "SYN-CR-004",
+      "resource_name": "opsbridge-lb-prod",
+      "action": "change",
+      "attribute": "tls_certificate",
+      "from": "cert-v1-expires-2026-03",
+      "to": "cert-v2-expires-2027-03",
+      "safe": true,
+      "notes": "cert rotation — new cert issued and validated; zero downtime expected"
+    },
+    {
+      "resource": "SYN-CR-012",
+      "resource_name": "opsbridge-monitoring",
+      "action": "change",
+      "attribute": "retention_days",
+      "from": 30,
+      "to": 90,
+      "safe": true,
+      "notes": "retention policy update — aligns with compliance requirement REQ-LOG-007"
+    },
+    {
+      "resource": "SYN-CR-011",
+      "resource_name": "opsbridge-cdn-prod",
+      "action": "add",
+      "attribute": "waf_policy",
+      "from": null,
+      "to": "opsbridge-waf-basic",
+      "safe": true,
+      "notes": "new WAF policy attachment — basic ruleset; test in staging first recommended"
+    },
+    {
+      "resource": "SYN-CR-008-staging-old",
+      "resource_name": "opsbridge-db-staging-old",
+      "action": "destroy",
+      "attribute": null,
+      "from": "exists",
+      "to": null,
+      "safe": false,
+      "notes": "WARNING: verify no active connections before destroy — check connection count and confirm with platform_lead"
+    }
+  ],
+  "variables_review": [
+    {
+      "variable": "db_password",
+      "sensitive": true,
+      "source": "secret-store",
+      "safe": true,
+      "notes": "resolved from opsbridge-secrets-prod at plan time"
+    },
+    {
+      "variable": "api_key",
+      "sensitive": true,
+      "source": "secret-store",
+      "safe": true,
+      "notes": "resolved from opsbridge-secrets-prod at plan time"
+    },
+    {
+      "variable": "enable_debug",
+      "sensitive": false,
+      "source": "tfvars",
+      "safe": true,
+      "value": "false"
+    },
+    {
+      "variable": "replica_count",
+      "sensitive": false,
+      "source": "tfvars",
+      "safe": true,
+      "value": "3"
+    }
+  ],
+  "validation_passed": true,
+  "approval_required": true,
+  "approver": "platform_lead",
+  "approved": false,
+  "notes": "Destroy action requires explicit platform_lead sign-off before apply. Do not run terraform apply until SYN-TICKET-008 approval is recorded."
+}

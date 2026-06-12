@@ -1,0 +1,102 @@
+{
+  "synthetic_notice": "All data in this file is synthetic and for learning purposes only.",
+  "run_id": "SYN-ANSIBLE-RUN-20260601-001",
+  "playbook": "site-hardening.yml",
+  "inventory": "prod-nodes",
+  "executed_by": "sre_oncall",
+  "started_at": "2026-06-01T10:00:00Z",
+  "finished_at": "2026-06-01T10:08:42Z",
+  "duration_seconds": 522,
+  "hosts": [
+    "ops-node-01.example.test",
+    "ops-node-02.example.test",
+    "ops-node-03.example.test"
+  ],
+  "summary": {
+    "total_hosts": 3,
+    "ok": 2,
+    "changed": 1,
+    "unreachable": 0,
+    "failed": 1,
+    "skipped": 1,
+    "rescued": 0,
+    "ignored": 0
+  },
+  "idempotency_note": "Re-running this playbook without changes produces ok=3 changed=0 on ops-node-01 and ops-node-02. ops-node-03 failure is not idempotency-related — it is a genuine configuration drift that must be resolved manually.",
+  "warnings": [
+    {
+      "level": "WARNING",
+      "message": "Variable 'db_admin_password' is being passed as a plain string in group_vars/all.yml. This variable is marked sensitive and should be sourced from the vault or secret-store. Using plaintext sensitive variables is a security risk.",
+      "file": "group_vars/all.yml",
+      "line": 14,
+      "recommendation": "Move db_admin_password to ansible-vault encrypted vars or reference opsbridge-secrets-prod via lookup plugin."
+    },
+    {
+      "level": "WARNING",
+      "message": "Deprecated module 'command' used for service restart on ops-node-02. Prefer the 'ansible.builtin.service' module for idempotent service management.",
+      "task": "Restart syslog-ng",
+      "host": "ops-node-02.example.test"
+    }
+  ],
+  "tasks": [
+    {
+      "task_name": "Ensure NTP is installed and running",
+      "hosts": {
+        "ops-node-01.example.test": {"status": "ok", "changed": false},
+        "ops-node-02.example.test": {"status": "ok", "changed": false},
+        "ops-node-03.example.test": {"status": "ok", "changed": false}
+      }
+    },
+    {
+      "task_name": "Configure SSH hardening (disable root login)",
+      "hosts": {
+        "ops-node-01.example.test": {"status": "ok", "changed": false, "note": "already configured — idempotent"},
+        "ops-node-02.example.test": {"status": "changed", "changed": true, "note": "PermitRootLogin was yes — set to no"},
+        "ops-node-03.example.test": {"status": "ok", "changed": false, "note": "already configured — idempotent"}
+      }
+    },
+    {
+      "task_name": "Deploy auditd rules from template",
+      "hosts": {
+        "ops-node-01.example.test": {"status": "ok", "changed": false},
+        "ops-node-02.example.test": {"status": "ok", "changed": false},
+        "ops-node-03.example.test": {
+          "status": "failed",
+          "changed": false,
+          "error": "Permission denied: cannot write to /etc/audit/rules.d/opsbridge.rules — auditd service locked by another process (PID 3847). Manual intervention required.",
+          "fatal": true
+        }
+      }
+    },
+    {
+      "task_name": "Install synthetic-monitoring-agent (staging only)",
+      "hosts": {
+        "ops-node-01.example.test": {"status": "skipped", "reason": "host not in 'staging' group — task condition not met"},
+        "ops-node-02.example.test": {"status": "skipped", "reason": "host not in 'staging' group — task condition not met"},
+        "ops-node-03.example.test": {"status": "skipped", "reason": "task aborted due to earlier failure on this host"}
+      }
+    },
+    {
+      "task_name": "Verify kernel parameters (sysctl hardening)",
+      "hosts": {
+        "ops-node-01.example.test": {"status": "ok", "changed": false},
+        "ops-node-02.example.test": {"status": "ok", "changed": false},
+        "ops-node-03.example.test": {"status": "skipped", "reason": "task aborted due to earlier failure on this host"}
+      }
+    }
+  ],
+  "remediation_required": [
+    {
+      "host": "ops-node-03.example.test",
+      "action": "Investigate PID 3847 holding auditd lock. Kill or wait for process to complete, then re-run playbook for ops-node-03 only using --limit flag.",
+      "priority": "high",
+      "ticket": "SYN-TICKET-009"
+    },
+    {
+      "host": "all",
+      "action": "Remove db_admin_password from group_vars/all.yml and migrate to ansible-vault or secret-store lookup.",
+      "priority": "medium",
+      "ticket": "SYN-TICKET-010"
+    }
+  ]
+}

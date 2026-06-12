@@ -1,0 +1,279 @@
+# SYNTHETIC DATA — All values in this file are fabricated for learning purposes only.
+# Do not use any identifiers, images, or hostnames from this file in real environments.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ops-prod
+  labels:
+    environment: prod
+    managed-by: synthetic-capstone
+    synthetic: "true"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opsbridge-frontend
+  namespace: ops-prod
+  labels:
+    app: opsbridge-frontend
+    tier: frontend
+    service-id: SYN-SVC-001
+    synthetic: "true"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: opsbridge-frontend
+  template:
+    metadata:
+      labels:
+        app: opsbridge-frontend
+        tier: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: opsbridge-registry.example.test/frontend:v1.4.2
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          env:
+            - name: API_BASE_URL
+              value: "http://opsbridge-api.ops-prod.svc.cluster.local:8080"
+            - name: LOG_LEVEL
+              value: "info"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opsbridge-api
+  namespace: ops-prod
+  labels:
+    app: opsbridge-api
+    tier: backend
+    service-id: SYN-SVC-002
+    synthetic: "true"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: opsbridge-api
+  template:
+    metadata:
+      labels:
+        app: opsbridge-api
+        tier: backend
+    spec:
+      containers:
+        - name: api
+          image: opsbridge-registry.example.test/api:v2.1.0
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          envFrom:
+            - configMapRef:
+                name: api-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: opsbridge-db-secret
+                  key: password
+---
+# GAP NOTED: opsbridge-reporting has NO readinessProbe and NO resource limits.
+# This is an intentional misconfiguration for capstone analysis.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opsbridge-reporting
+  namespace: ops-prod
+  labels:
+    app: opsbridge-reporting
+    tier: batch
+    service-id: SYN-SVC-008
+    synthetic: "true"
+    gap: "no-readiness-probe-no-resource-limits"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opsbridge-reporting
+  template:
+    metadata:
+      labels:
+        app: opsbridge-reporting
+        tier: batch
+    spec:
+      containers:
+        - name: reporting
+          image: opsbridge-registry.example.test/reporting:v1.0.5
+          ports:
+            - containerPort: 8090
+          # readinessProbe: MISSING — deployment will not properly gate traffic
+          # livenessProbe: MISSING — unresponsive pods will not be restarted
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            # limits: MISSING — pod may consume unbounded CPU and memory
+          env:
+            - name: REPORT_SCHEDULE
+              value: "0 2 * * *"
+            - name: DB_HOST
+              value: "opsbridge-db.ops-prod.svc.cluster.local"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opsbridge-frontend
+  namespace: ops-prod
+  labels:
+    app: opsbridge-frontend
+    synthetic: "true"
+spec:
+  selector:
+    app: opsbridge-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opsbridge-api
+  namespace: ops-prod
+  labels:
+    app: opsbridge-api
+    synthetic: "true"
+spec:
+  selector:
+    app: opsbridge-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opsbridge-reporting
+  namespace: ops-prod
+  labels:
+    app: opsbridge-reporting
+    synthetic: "true"
+spec:
+  selector:
+    app: opsbridge-reporting
+  ports:
+    - name: http
+      port: 8090
+      targetPort: 8090
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: opsbridge-ingress
+  namespace: ops-prod
+  labels:
+    synthetic: "true"
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - opsbridge.example.test
+        - api.opsbridge.example.test
+      secretName: opsbridge-tls-secret
+  rules:
+    - host: opsbridge.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: opsbridge-frontend
+                port:
+                  number: 80
+    - host: api.opsbridge.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: opsbridge-api
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: ops-prod
+  labels:
+    app: opsbridge-api
+    synthetic: "true"
+data:
+  LOG_LEVEL: "info"
+  LOG_FORMAT: "json"
+  METRICS_PORT: "9090"
+  ENABLE_DEBUG: "false"
+  DB_HOST: "opsbridge-db.ops-prod.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "opsbridge_prod"
+  DB_POOL_MIN: "5"
+  DB_POOL_MAX: "20"
+  REDIS_HOST: "opsbridge-cache.ops-prod.svc.cluster.local"
+  REDIS_PORT: "6379"
+  REQUEST_TIMEOUT_SECONDS: "30"
+  MAX_REQUEST_SIZE_MB: "10"
+  CORS_ALLOWED_ORIGINS: "https://opsbridge.example.test"
+  FEATURE_FLAG_NEW_DASHBOARD: "false"
+  TICKET_SERVICE_URL: "http://ticket-service.ops-prod.svc.cluster.local:8081"

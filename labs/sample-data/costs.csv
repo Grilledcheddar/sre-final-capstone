@@ -1,0 +1,14 @@
+resource_id,resource_name,category,owner,environment,cost_usd_monthly,trend,waste_candidate,waste_notes,optimization_potential_usd
+SYN-CR-001,opsbridge-k8s-prod,compute,platform_lead,prod,380.00,stable,no,Prod cluster appropriately sized for current load; review after SYN-CR-005 resize,0.00
+SYN-CR-002,opsbridge-db-prod,database,platform_lead,prod,210.00,stable,no,Single replica — consider HA replica for resilience; cost would increase but reduces risk,0.00
+SYN-CR-003,opsbridge-logs-prod,storage,sre_oncall,prod,45.00,increasing,no,Cost increasing as log volume grows; add lifecycle policy to archive logs older than 90 days to cheaper storage tier,12.00
+SYN-CR-004,opsbridge-lb-prod,networking,platform_lead,prod,22.00,stable,no,Load balancer cost is appropriate; no optimization identified,0.00
+SYN-CR-005,opsbridge-k8s-staging,compute,sre_oncall,staging,95.00,stable,yes,WASTE CANDIDATE: staging cluster provisioned at same node count as prod but serving less than 10% of traffic; reduce node count by 50-60% to match actual staging workload,50.00
+SYN-CR-006,opsbridge-artifacts,storage,platform_lead,prod,18.00,stable,no,Low cost but public read enabled is a security risk; cost not the concern here,0.00
+SYN-CR-007,opsbridge-vpc-prod,networking,platform_lead,prod,0.00,stable,no,No direct cost; flow log enablement will add minor cost (~$5/mo estimated),0.00
+SYN-CR-008,opsbridge-db-staging,database,sre_oncall,staging,55.00,stable,yes,WASTE CANDIDATE: staging DB has no encryption and may be redundant now that SYN-CR-008-staging-old is scheduled for destruction; confirm if both staging DBs are needed,55.00
+SYN-CR-009,opsbridge-secrets-prod,security,security_reviewer,prod,12.00,stable,no,Cost is appropriate for secret management; no optimization,0.00
+SYN-CR-010,opsbridge-registry,compute,platform_lead,prod,8.00,stable,no,Low cost; image scanning should be enabled regardless of cost impact,0.00
+SYN-CR-011,opsbridge-cdn-prod,networking,platform_lead,prod,31.00,increasing,no,CDN cost increasing due to low cache hit rate (38%); improving cache configuration could reduce origin egress costs by estimated $8-12/mo,10.00
+SYN-CR-012,opsbridge-monitoring,observability,sre_oncall,prod,67.00,stable,no,Monitoring cost appropriate; extending retention from 30 to 90 days will increase cost by ~$45/mo — budget accordingly,0.00
+TOTAL,all-resources,all,all,all,943.00,increasing,,,Estimated total waste: $105/mo (SYN-CR-005 + SYN-CR-008); Estimated optimization potential: $72/mo across storage and CDN improvements,105.00

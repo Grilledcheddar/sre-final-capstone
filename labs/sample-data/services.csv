@@ -1,0 +1,9 @@
+service_id,service_name,owner,tier,criticality,user_journey,description,status,slo_target,slo_window_days
+SYN-SVC-001,opsbridge-frontend,platform_lead,tier-1,critical,user-login+dashboard-load,Frontend web application serving the OpsBridge dashboard UI,healthy,99.5%,30
+SYN-SVC-002,opsbridge-api,platform_lead,tier-1,critical,user-login+dashboard-load+alert-to-ticket,Core REST API service handling all backend business logic,healthy,99.5%,30
+SYN-SVC-003,opsbridge-db,platform_lead,tier-1,critical,all-journeys,PostgreSQL-style managed database storing all persistent state,healthy,99.9%,30
+SYN-SVC-004,log-ingestion,sre_oncall,tier-2,high,observability,Log ingest pipeline collecting and routing logs from all services,degraded,99.0%,30
+SYN-SVC-005,metrics-collector,sre_oncall,tier-2,high,observability,Metrics collection and scraping service for all platform components,healthy,99.0%,30
+SYN-SVC-006,alert-manager,sre_oncall,tier-2,high,alert-to-ticket,Alert routing and deduplication service integrated with ticket system,healthy,99.0%,30
+SYN-SVC-007,ticket-service,platform_lead,tier-2,medium,alert-to-ticket,ServiceNow-style ticket management system for incident tracking,healthy,99.0%,30
+SYN-SVC-008,reporting-pipeline,platform_lead,tier-3,low,reporting,Synthetic reporting pipeline generating scheduled operational reports,healthy,95.0%,30

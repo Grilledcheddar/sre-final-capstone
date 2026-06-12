@@ -1,0 +1,11 @@
+resource_id,resource_name,exposure_type,exposed_port,protocol,public_accessible,intended,risk_level,notes
+SYN-CR-004,opsbridge-lb-prod,load-balancer-ingress,80,TCP,yes,yes,low,HTTP port open and redirects to HTTPS — intended public ingress; redirect enforced at LB level
+SYN-CR-004,opsbridge-lb-prod,load-balancer-ingress,443,TCP,yes,yes,low,HTTPS port open — intended public ingress; TLS termination at LB; cert expires 2026-09-01
+SYN-SVC-002,opsbridge-api,kubernetes-clusterip,8080,TCP,no,yes,low,API service ClusterIP — not reachable outside cluster; only accessible via ingress or internal pod routing; intended
+SYN-SVC-003,opsbridge-db,kubernetes-clusterip,5432,TCP,no,yes,low,Database service ClusterIP — not reachable outside cluster; no external exposure; intended and correct
+SYN-CR-006,opsbridge-artifacts,object-storage-public-read,443,HTTPS,yes,no,high,PUBLIC READ ENABLED on artifact bucket — any object is readable without authentication; public read was NOT intended; risk of accidental data exposure; disable public read immediately
+SYN-SVC-008,opsbridge-reporting,staging-network-exposure,8090,TCP,no,no,medium,Reporting pipeline port 8090 is reachable from staging network CIDR without a firewall rule restricting access; not intended to be accessible outside ops-prod namespace; add NetworkPolicy to restrict
+ops-node-01.example.test,ops-node-01,ssh-open-to-internet,22,TCP,yes,no,high,SSH port 22 open to 0.0.0.0/0 — unrestricted public SSH access to compute node; NOT intended; restrict to VPN CIDR (10.10.0.0/16) immediately or disable password auth and use certificate-based auth only
+SYN-CR-012,opsbridge-monitoring,monitoring-no-mfa,443,HTTPS,yes,no,medium,Monitoring workspace accessible from internet without MFA enforcement — credentials alone grant access; NOT intended; enforce MFA for all monitoring workspace logins
+SYN-CR-001,opsbridge-k8s-prod,kubernetes-api-server,6443,TCP,no,yes,low,Kubernetes API server restricted to VPN CIDR 10.10.0.0/16 — external access requires VPN; intended; consistent with security posture
+SYN-CR-007,opsbridge-vpc-prod,vpc-flow-logs-missing,n/a,n/a,no,no,medium,No VPC flow logs configured — all network traffic within prod VPC is unauditable; not a direct exposure but eliminates forensic capability; enable flow logs for compliance

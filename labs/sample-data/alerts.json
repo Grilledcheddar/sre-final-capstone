@@ -1,0 +1,241 @@
+[
+  {
+    "alert_id": "SYN-ALERT-001",
+    "alert_name": "APIHighErrorRate",
+    "service": "opsbridge-api",
+    "service_id": "SYN-SVC-002",
+    "severity": "critical",
+    "status": "resolved",
+    "started_at": "2026-05-22T14:23:07Z",
+    "resolved_at": "2026-05-22T15:10:00Z",
+    "duration_minutes": 47,
+    "labels": {
+      "env": "prod",
+      "team": "platform",
+      "incident": "SYN-INC-001"
+    },
+    "annotations": {
+      "summary": "API error rate exceeded 10% for more than 2 minutes",
+      "description": "opsbridge-api is returning 503 errors at a rate of 41%. Probable cause: rolling deployment without readiness probe. Immediate investigation required.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/api-overview"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/api-high-error-rate",
+    "owner": "sre_oncall",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-002",
+    "alert_name": "LogIngestionLagHigh",
+    "service": "log-ingestion",
+    "service_id": "SYN-SVC-004",
+    "severity": "warning",
+    "status": "firing",
+    "started_at": "2026-06-01T07:15:00Z",
+    "resolved_at": null,
+    "duration_minutes": null,
+    "labels": {
+      "env": "prod",
+      "team": "sre",
+      "ticket": "SYN-TICKET-002"
+    },
+    "annotations": {
+      "summary": "Log ingestion pipeline lag exceeds 30 seconds",
+      "description": "log-ingestion lag is currently 44 seconds (threshold: 30s). Service is degraded. Logs may be delayed up to 60 seconds. SLO budget impact: elevated burn rate.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/log-ingestion"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/log-ingestion-lag",
+    "owner": "sre_oncall",
+    "fire_count_24h": 3
+  },
+  {
+    "alert_id": "SYN-ALERT-003",
+    "alert_name": "ErrorBudgetBurnRateHigh",
+    "service": "log-ingestion",
+    "service_id": "SYN-SVC-004",
+    "severity": "warning",
+    "status": "firing",
+    "started_at": "2026-06-01T06:00:00Z",
+    "resolved_at": null,
+    "duration_minutes": null,
+    "labels": {
+      "env": "prod",
+      "team": "sre",
+      "slo_id": "SYN-SLO-004"
+    },
+    "annotations": {
+      "summary": "log-ingestion SLO error budget below 30% with 15 days remaining in window",
+      "description": "log-ingestion 30-day error budget is 28.2% remaining. At current burn rate the budget will be exhausted in approximately 9 days. Review SYN-TICKET-002 and reduce incident frequency.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/slo-overview"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/error-budget-burn",
+    "owner": "sre_oncall",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-004",
+    "alert_name": "TLSCertExpiringSoon",
+    "service": "opsbridge-lb-prod",
+    "service_id": "SYN-CR-004",
+    "severity": "info",
+    "status": "firing",
+    "started_at": "2026-06-02T00:00:00Z",
+    "resolved_at": null,
+    "duration_minutes": null,
+    "labels": {
+      "env": "prod",
+      "team": "platform",
+      "ticket": "SYN-TICKET-003"
+    },
+    "annotations": {
+      "summary": "TLS certificate for opsbridge.example.test expires in 90 days",
+      "description": "TLS certificate on opsbridge-lb-prod expires on 2026-09-01 (90 days). Renewal should be completed before 2026-08-01 to allow validation time. Certificate is managed manually — automate renewal is recommended.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/tls-certs"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/tls-cert-renewal",
+    "owner": "platform_lead",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-005",
+    "alert_name": "ReportingPipelineSlowQuery",
+    "service": "reporting-pipeline",
+    "service_id": "SYN-SVC-008",
+    "severity": "warning",
+    "status": "firing",
+    "started_at": "2026-06-01T02:05:00Z",
+    "resolved_at": null,
+    "duration_minutes": null,
+    "labels": {
+      "env": "prod",
+      "team": "platform",
+      "ticket": "SYN-TICKET-004"
+    },
+    "annotations": {
+      "summary": "Reporting pipeline query duration p95 exceeds 5 seconds",
+      "description": "reporting-pipeline p95 query duration is 7.2 seconds against the 5 second SLO threshold. No query timeout limit is configured — risk of runaway queries. See SYN-INC-005 for prior occurrence.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/reporting"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/reporting-slow-query",
+    "owner": "platform_lead",
+    "fire_count_24h": 2
+  },
+  {
+    "alert_id": "SYN-ALERT-006",
+    "alert_name": "DBConnectionPoolNearLimit",
+    "service": "opsbridge-db",
+    "service_id": "SYN-SVC-003",
+    "severity": "warning",
+    "status": "resolved",
+    "started_at": "2026-05-30T15:22:00Z",
+    "resolved_at": "2026-05-30T15:45:00Z",
+    "duration_minutes": 23,
+    "labels": {
+      "env": "prod",
+      "team": "platform"
+    },
+    "annotations": {
+      "summary": "Database connection pool utilization at 87%",
+      "description": "opsbridge-db connection pool is at 87/100 connections. Pool exhaustion will cause API errors. Investigate connection leak or increase pool limit.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/db-overview"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/db-connection-pool",
+    "owner": "platform_lead",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-007",
+    "alert_name": "KubernetesNodeDiskPressure",
+    "service": "opsbridge-k8s-prod",
+    "service_id": "SYN-CR-001",
+    "severity": "warning",
+    "status": "resolved",
+    "started_at": "2026-05-28T11:05:00Z",
+    "resolved_at": "2026-05-28T11:30:00Z",
+    "duration_minutes": 25,
+    "labels": {
+      "env": "prod",
+      "team": "sre",
+      "node": "ops-node-03.example.test"
+    },
+    "annotations": {
+      "summary": "Node ops-node-03 disk usage at 82%",
+      "description": "ops-node-03.example.test disk usage is 82% (threshold: 80%). Eviction of low-priority pods may occur. Clean up old container images or expand disk.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/k8s-nodes"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/node-disk-pressure",
+    "owner": "sre_oncall",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-008",
+    "alert_name": "MetricsScrapeFailure",
+    "service": "metrics-collector",
+    "service_id": "SYN-SVC-005",
+    "severity": "warning",
+    "status": "resolved",
+    "started_at": "2026-05-27T08:12:00Z",
+    "resolved_at": "2026-05-27T08:17:00Z",
+    "duration_minutes": 5,
+    "labels": {
+      "env": "prod",
+      "team": "sre"
+    },
+    "annotations": {
+      "summary": "metrics-collector failed to scrape opsbridge-reporting for 3 consecutive intervals",
+      "description": "opsbridge-reporting has no /metrics endpoint exposed and no readiness probe. Scrape target returning connection refused. Consider adding metrics endpoint or removing stale scrape config.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/metrics-overview"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/scrape-failure",
+    "owner": "sre_oncall",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-009",
+    "alert_name": "FrontendLatencySpike",
+    "service": "opsbridge-frontend",
+    "service_id": "SYN-SVC-001",
+    "severity": "warning",
+    "status": "resolved",
+    "started_at": "2026-05-26T13:10:00Z",
+    "resolved_at": "2026-05-26T13:25:00Z",
+    "duration_minutes": 15,
+    "labels": {
+      "env": "prod",
+      "team": "platform"
+    },
+    "annotations": {
+      "summary": "Frontend page load p95 exceeded 3000ms for 10 minutes",
+      "description": "opsbridge-frontend page load p95 reached 3400ms. Correlated with CDN cache hit rate drop. CDN cache invalidation likely trigger. Resolved after cache warm-up.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/frontend-overview"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/frontend-latency",
+    "owner": "platform_lead",
+    "fire_count_24h": 1
+  },
+  {
+    "alert_id": "SYN-ALERT-010",
+    "alert_name": "AlertManagerQueueDepthHigh",
+    "service": "alert-manager",
+    "service_id": "SYN-SVC-006",
+    "severity": "warning",
+    "status": "firing",
+    "started_at": "2026-06-01T04:00:00Z",
+    "resolved_at": null,
+    "duration_minutes": null,
+    "labels": {
+      "env": "prod",
+      "team": "sre",
+      "quality_issue": "flapping"
+    },
+    "annotations": {
+      "summary": "AlertManagerQueueDepthHigh has fired 5 times in the last 24 hours — possible flapping alert",
+      "description": "This alert has fired and resolved 5 times in 24 hours without a corresponding incident. Likely caused by a missing for: duration on the underlying rule. Alert quality review recommended — noisy alerts cause on-call fatigue and mask real incidents.",
+      "dashboard_url": "https://dashboard.opsbridge.example.test/d/alert-manager"
+    },
+    "runbook_url": "https://wiki.opsbridge.example.test/runbooks/alert-manager-queue",
+    "owner": "sre_oncall",
+    "fire_count_24h": 5,
+    "flapping": true,
+    "flapping_note": "Add for: 5m to alert rule to reduce noise. Review alert thresholds."
+  }
+]
