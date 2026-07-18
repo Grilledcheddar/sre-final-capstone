@@ -94,3 +94,14 @@ Write an **Observability Readiness Checklist** for new services joining the OpsB
 Write a two-sentence introduction explaining who should use this checklist and when.
 
 **What to submit:** The complete Observability Readiness Checklist as described. This document can be saved as `observability-readiness-checklist.md` in your evidence directory as a bonus artifact.
+
+## ShopFleet Hybrid Observability Review
+
+Add a ShopFleet observability appendix to your capstone evidence. The appendix should show how a checkout incident would be investigated across Prometheus/Grafana, Cloud Monitoring, Cloud Logging, and traces.
+
+Include:
+
+- A service map for `frontend`, `checkout-api`, `inventory-api`, `orders-api`, `payment-adapter`, and `worker`
+- Required metrics: request rate, error rate, latency percentiles, saturation, restarts, queue lag, GKE node/pod health, and log error rate
+- A dashboard-to-log correlation path using shared labels or trace/request IDs
+- A stakeholder-ready explanation of why these signals protect the checkout journey

@@ -81,3 +81,16 @@ Design a one-page (approximately 300–400 words) **Monthly Reliability Report**
 5. States the overall reliability grade for the month (A through F, with a brief definition of each grade).
 
 Write an example Monthly Reliability Report for the current OpsBridge SLO state (using data from the lab) in this format, populated with realistic synthetic values.
+
+## ShopFleet Checkout SLO Defense
+
+Prepare an interview-ready SLO defense for ShopFleet checkout. Define the critical user journey, the SLIs, the SLO targets, and the error budget policy for `checkout-api` and its dependencies.
+
+Your answer must include:
+
+- Availability, latency, error-rate, and successful-order SLIs
+- Proposed SLO targets and windows with math
+- Error budget burn alerting policy
+- Developer and business stakeholder alignment plan
+- Tradeoffs between stricter reliability targets, release velocity, cost, and operational load
+- A 5-sentence executive summary suitable for a final presentation
