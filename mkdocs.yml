@@ -1,0 +1,150 @@
+site_name: SRE Final Capstone
+site_description: Portfolio-grade operational capstone for the SRE Transition Academy
+site_author: Grilledcheddar
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+
+nav:
+  - Home: index.md
+  - Worked examples:
+    - Architecture Review: architecture/WORKED_ARCHITECTURE_REVIEW.md
+    - SLO Decision: decision-records/WORKED_SLO_DECISION.md
+    - Major Incident Packet: incident-response/WORKED_MAJOR_INCIDENT_PACKET.md
+    - Defensive Security Review: security/WORKED_DEFENSIVE_SECURITY_REVIEW.md
+    - Final Evidence Packet: capstone/WORKED_FINAL_EVIDENCE_PACKET.md
+  - Modules:
+    - 00 capstone orientation:
+      - Lesson: modules/00-capstone-orientation/lesson.md
+      - Lab: modules/00-capstone-orientation/lab.md
+      - Challenge: modules/00-capstone-orientation/challenge.md
+      - Solution: modules/00-capstone-orientation/solution.md
+      - Quiz: modules/00-capstone-orientation/quiz.md
+      - Troubleshooting: modules/00-capstone-orientation/troubleshooting.md
+      - Agent Notes: modules/00-capstone-orientation/agent-notes.md
+    - 01 system architecture review:
+      - Lesson: modules/01-system-architecture-review/lesson.md
+      - Lab: modules/01-system-architecture-review/lab.md
+      - Challenge: modules/01-system-architecture-review/challenge.md
+      - Solution: modules/01-system-architecture-review/solution.md
+      - Quiz: modules/01-system-architecture-review/quiz.md
+      - Troubleshooting: modules/01-system-architecture-review/troubleshooting.md
+      - Agent Notes: modules/01-system-architecture-review/agent-notes.md
+    - 02 environment and repo readiness:
+      - Lesson: modules/02-environment-and-repo-readiness/lesson.md
+      - Lab: modules/02-environment-and-repo-readiness/lab.md
+      - Challenge: modules/02-environment-and-repo-readiness/challenge.md
+      - Solution: modules/02-environment-and-repo-readiness/solution.md
+      - Quiz: modules/02-environment-and-repo-readiness/quiz.md
+      - Troubleshooting: modules/02-environment-and-repo-readiness/troubleshooting.md
+      - Agent Notes: modules/02-environment-and-repo-readiness/agent-notes.md
+    - 03 service and dependency mapping:
+      - Lesson: modules/03-service-and-dependency-mapping/lesson.md
+      - Lab: modules/03-service-and-dependency-mapping/lab.md
+      - Challenge: modules/03-service-and-dependency-mapping/challenge.md
+      - Solution: modules/03-service-and-dependency-mapping/solution.md
+      - Quiz: modules/03-service-and-dependency-mapping/quiz.md
+      - Troubleshooting: modules/03-service-and-dependency-mapping/troubleshooting.md
+      - Agent Notes: modules/03-service-and-dependency-mapping/agent-notes.md
+    - 04 cloud infrastructure review:
+      - Lesson: modules/04-cloud-infrastructure-review/lesson.md
+      - Lab: modules/04-cloud-infrastructure-review/lab.md
+      - Challenge: modules/04-cloud-infrastructure-review/challenge.md
+      - Solution: modules/04-cloud-infrastructure-review/solution.md
+      - Quiz: modules/04-cloud-infrastructure-review/quiz.md
+      - Troubleshooting: modules/04-cloud-infrastructure-review/troubleshooting.md
+      - Agent Notes: modules/04-cloud-infrastructure-review/agent-notes.md
+    - 05 container and kubernetes review:
+      - Lesson: modules/05-container-and-kubernetes-review/lesson.md
+      - Lab: modules/05-container-and-kubernetes-review/lab.md
+      - Challenge: modules/05-container-and-kubernetes-review/challenge.md
+      - Solution: modules/05-container-and-kubernetes-review/solution.md
+      - Quiz: modules/05-container-and-kubernetes-review/quiz.md
+      - Troubleshooting: modules/05-container-and-kubernetes-review/troubleshooting.md
+      - Agent Notes: modules/05-container-and-kubernetes-review/agent-notes.md
+    - 06 configuration and automation review:
+      - Lesson: modules/06-configuration-and-automation-review/lesson.md
+      - Lab: modules/06-configuration-and-automation-review/lab.md
+      - Challenge: modules/06-configuration-and-automation-review/challenge.md
+      - Solution: modules/06-configuration-and-automation-review/solution.md
+      - Quiz: modules/06-configuration-and-automation-review/quiz.md
+      - Troubleshooting: modules/06-configuration-and-automation-review/troubleshooting.md
+      - Agent Notes: modules/06-configuration-and-automation-review/agent-notes.md
+    - 07 observability review:
+      - Lesson: modules/07-observability-review/lesson.md
+      - Lab: modules/07-observability-review/lab.md
+      - Challenge: modules/07-observability-review/challenge.md
+      - Solution: modules/07-observability-review/solution.md
+      - Quiz: modules/07-observability-review/quiz.md
+      - Troubleshooting: modules/07-observability-review/troubleshooting.md
+      - Agent Notes: modules/07-observability-review/agent-notes.md
+    - 08 sli slo and error budget design:
+      - Lesson: modules/08-sli-slo-and-error-budget-design/lesson.md
+      - Lab: modules/08-sli-slo-and-error-budget-design/lab.md
+      - Challenge: modules/08-sli-slo-and-error-budget-design/challenge.md
+      - Solution: modules/08-sli-slo-and-error-budget-design/solution.md
+      - Quiz: modules/08-sli-slo-and-error-budget-design/quiz.md
+      - Troubleshooting: modules/08-sli-slo-and-error-budget-design/troubleshooting.md
+      - Agent Notes: modules/08-sli-slo-and-error-budget-design/agent-notes.md
+    - 09 incident response drill:
+      - Lesson: modules/09-incident-response-drill/lesson.md
+      - Lab: modules/09-incident-response-drill/lab.md
+      - Challenge: modules/09-incident-response-drill/challenge.md
+      - Solution: modules/09-incident-response-drill/solution.md
+      - Quiz: modules/09-incident-response-drill/quiz.md
+      - Troubleshooting: modules/09-incident-response-drill/troubleshooting.md
+      - Agent Notes: modules/09-incident-response-drill/agent-notes.md
+    - 10 security review:
+      - Lesson: modules/10-security-review/lesson.md
+      - Lab: modules/10-security-review/lab.md
+      - Challenge: modules/10-security-review/challenge.md
+      - Solution: modules/10-security-review/solution.md
+      - Quiz: modules/10-security-review/quiz.md
+      - Troubleshooting: modules/10-security-review/troubleshooting.md
+      - Agent Notes: modules/10-security-review/agent-notes.md
+    - 11 cost and operational risk review:
+      - Lesson: modules/11-cost-and-operational-risk-review/lesson.md
+      - Lab: modules/11-cost-and-operational-risk-review/lab.md
+      - Challenge: modules/11-cost-and-operational-risk-review/challenge.md
+      - Solution: modules/11-cost-and-operational-risk-review/solution.md
+      - Quiz: modules/11-cost-and-operational-risk-review/quiz.md
+      - Troubleshooting: modules/11-cost-and-operational-risk-review/troubleshooting.md
+      - Agent Notes: modules/11-cost-and-operational-risk-review/agent-notes.md
+    - 12 final evidence packet:
+      - Lesson: modules/12-final-evidence-packet/lesson.md
+      - Lab: modules/12-final-evidence-packet/lab.md
+      - Challenge: modules/12-final-evidence-packet/challenge.md
+      - Solution: modules/12-final-evidence-packet/solution.md
+      - Quiz: modules/12-final-evidence-packet/quiz.md
+      - Troubleshooting: modules/12-final-evidence-packet/troubleshooting.md
+      - Agent Notes: modules/12-final-evidence-packet/agent-notes.md
+    - 13 final presentation and interview defense:
+      - Lesson: modules/13-final-presentation-and-interview-defense/lesson.md
+      - Lab: modules/13-final-presentation-and-interview-defense/lab.md
+      - Challenge: modules/13-final-presentation-and-interview-defense/challenge.md
+      - Solution: modules/13-final-presentation-and-interview-defense/solution.md
+      - Quiz: modules/13-final-presentation-and-interview-defense/quiz.md
+      - Troubleshooting: modules/13-final-presentation-and-interview-defense/troubleshooting.md
+      - Agent Notes: modules/13-final-presentation-and-interview-defense/agent-notes.md

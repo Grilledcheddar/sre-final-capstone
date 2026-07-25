@@ -1,0 +1,6 @@
+# Local MkDocs build output
+/site/
+
+# Local Python test artifacts
+__pycache__/
+*.py[cod]
